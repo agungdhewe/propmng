@@ -32,11 +32,11 @@ Dokumen ini melacak progres perancangan, spesifikasi, dan implementasi aplikasi 
 ---
 
 ## C. Persiapan Fondasi Teknis
-- [ ] Siapkan konfigurasi Gradle sub-project (`frontend` & `openapi`) dengan Java 25 dan package `propmng.frontend` / `propmng.openapi`
-- [ ] Siapkan konfigurasi `.env` / `application.yml` untuk PostgreSQL 18, Redis, RustFS (S3), dan Flyway (`frontend`: enabled, `openapi`: disabled)
-- [ ] Siapkan shell layout modular frontend (`static/index.html`, `js/core/template.js`, `js/core/ui.js`)
-- [ ] Siapkan migrasi awal Flyway `V1__init_schema.sql` di `shared-db/migrations/`
-- [ ] Siapkan autentikasi session (`HttpOnly`, `Secure`, `SameSite`, CSRF), *distributed lock* untuk `@Scheduled`, dan helper *audit trail*
+- [x] Siapkan konfigurasi Gradle sub-project (`frontend` & `openapi`) dengan Java 25 dan package `propmng.frontend` / `propmng.openapi`
+- [x] Siapkan konfigurasi `.env` / `application.yml` untuk PostgreSQL 18, Redis, RustFS (S3), dan Flyway (`frontend`: enabled, `openapi`: disabled)
+- [x] Siapkan shell layout modular frontend (`static/index.html`, `js/core/template.js`, `js/core/ui.js`)
+- [x] Siapkan migrasi awal Flyway `V1__init_schema.sql` di `shared-db/migrations/`
+- [x] Siapkan autentikasi session (`HttpOnly`, `Secure`, `SameSite`, CSRF), *distributed lock* untuk `@Scheduled`, dan helper *audit trail*
 
 ---
 

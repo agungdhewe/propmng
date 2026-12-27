@@ -44,7 +44,11 @@ Dokumen ini adalah panduan utama bagi AI agent dalam merencanakan dan mengimplem
    - Tidak boleh ada credential, token, atau secret hardcoded di repository (gunakan environment variable / konfigurasi eksternal).
    - Pastikan `.gitignore` selalu mengecualikan file sensitif (`.env`, `*.key`, `*.pem`, `*.p12`, `*.jks`, `application-secret.*`, dll.).
    - Operasi sensitif (perubahan harga sewa, pembatalan kontrak, void pembayaran, penghapusan aset) wajib mencatat **audit trail**.
-   - Jaga *null type safety* pada kode Java (`Objects.requireNonNull(...)`, `Optional.ofNullable(...)`, atau `@NonNull`/`@Nullable`).
+   - **Null Type Safety & Null Analysis (Wajib)**:
+     - Project mengaktifkan **Java Null Analysis** (`@NonNull` / `@Nullable` / `@NonNullApi`). Setiap kode Java yang di-generate wajib bebas dari *null-safety warning/error*.
+     - Gunakan anotasi `org.springframework.lang.NonNullApi` dan `org.springframework.lang.NonNullFields` pada `package-info.java` di setiap package produksi, serta `org.springframework.lang.Nullable` / `org.springframework.lang.NonNull` secara eksplisit pada parameter, return type, dan field yang dapat bernilai `null`.
+     - Selalu lakukan *null guard* (`if (x != null)`, `Objects.requireNonNull(...)`, `Objects.requireNonNullElse(...)`, atau `Optional.ofNullable(...)`) sebelum mendereferensi nilai `@Nullable` atau meneruskannya ke parameter `@NonNull`.
+     - Field/kolom database yang bersifat opsional (nullable) pada entity/DTO/record wajib diberi `@Nullable` beserta getter-nya.
    - Fitur kritikal wajib disertai unit/integration test yang dapat dijalankan via `./gradlew test`.
    - **Keamanan Aplikasi (OWASP):**
      - Wajib menggunakan *parameterized query* / *prepared statement* (cegah SQL Injection); di frontend Vanilla JS, dilarang merender input user ke `innerHTML` tanpa `escapeHtml(...)` atau gunakan `textContent` (cegah XSS).

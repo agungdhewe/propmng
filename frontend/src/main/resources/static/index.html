@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management — propmng</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-navbar">
+            <div class="navbar-brand">
+                <span class="brand-badge">PM</span>
+                <span id="appHeaderTitle">Property Management</span>
+            </div>
+            <div class="navbar-actions">
+                <span id="currentUserBadge" class="user-badge">Memuat sesi...</span>
+                <button id="logoutBtn" type="button" class="btn btn-outline-secondary btn-sm d-none">Keluar</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="app-sidebar">
+                <nav id="adminTabs" class="nav-list" aria-label="Menu Utama">
+                    <button type="button" class="nav-link active" data-tab="dashboard">Dashboard</button>
+                    <button type="button" class="nav-link" data-tab="user">Pengguna</button>
+                    <button type="button" class="nav-link" data-tab="role">Role &amp; Izin</button>
+                    <button type="button" class="nav-link" data-tab="auditLog">Audit Log</button>
+                </nav>
+            </aside>
+
+            <main class="app-main">
+                <div class="page-header">
+                    <h1 id="tabTitle" class="page-title">
+                        <i id="tabTitleIcon" aria-hidden="true"></i>
+                        <span id="tabTitleText">Dashboard</span>
+                    </h1>
+                    <button id="addBtn" type="button" class="btn btn-primary btn-sm d-none">+ Tambah</button>
+                </div>
+
+                <div id="filterBarContainer" class="filter-bar-container"></div>
+
+                <section id="content" class="content-card">
+                    <div class="p-4 text-center text-muted">Memuat aplikasi...</div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            <span id="appFooterCopyright">Property Management &copy;2026</span>
+        </footer>
+    </div>
+
+    <!-- Modal Global CRUD -->
+    <div id="crudModal" class="modal" tabindex="-1" aria-hidden="true">
+        <div id="crudModalDialog" class="modal-dialog">
+            <form id="crudForm" class="modal-content">
+                <div class="modal-header">
+                    <h2 id="crudModalTitle" class="modal-title">Form Data</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup">&times;</button>
+                </div>
+                <div id="crudModalBody" class="modal-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>
